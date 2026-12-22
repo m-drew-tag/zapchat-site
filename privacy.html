@@ -71,8 +71,15 @@ at relay.tag.org/account with an email address, TAG keeps that email address, th
 Zapchat numbers you linked to it and when the account was created. Sign-in codes are
 sent to your email and to the Zapchat app; they are stored only as a one-way hash and
 expire after 10 minutes. The email is used only to sign you in and to tell you about
-changes to your account — never for marketing. Your settings there (notification
-preview, quiet hours) are kept with your Zapchat session.</li>
+changes to your account — never for marketing. While you are signed in, the server's memory also holds which
+browser and system you used (for example &ldquo;Safari on iPhone&rdquo;) and when, so you
+can see and close your open sign-ins; a restart erases it.</li>
+<li><strong>Your settings on that page</strong> — whether notifications show a preview,
+your quiet hours and time zone, the chats you chose to ring during quiet hours or to
+hide (as internal identifiers, not names or numbers), your language, and a one-way hash
+of your number that ties the settings to it. These are kept apart from the web account:
+taking your number off a web account, or deleting that account, does not erase them.
+&ldquo;Reset notifications&rdquo; does.</li>
 <li><strong>Emails</strong> you send to support@tag.org.</li>
 </ul>
 <p>Message content can reveal sensitive things — health, religion, beliefs, sexual
@@ -88,8 +95,9 @@ device.</p>
 <p>A muted or archived chat is the exception: its notification carries no text at all,
 because it is not meant to interrupt you.</p>
 <p>On the account settings page you can turn off message previews, so notifications
-say only &ldquo;New message&rdquo;, and set quiet hours, when messages arrive without a
-sound or banner.</p>
+say only &ldquo;New message&rdquo;, for every chat or only the ones you choose, and set
+quiet hours, when messages arrive without a sound or banner. Calls still ring and still
+show who is calling.</p>
 
 <h2>Who else handles it</h2>
 <ul>
@@ -137,13 +145,15 @@ retention below.</li>
 <tr><td>Problem reports</td><td>30 days</td></tr>
 <tr><td>Your WhatsApp session, contacts and groups</td><td>until you unlink Zapchat</td></tr>
 <tr><td>Web account (email and linked numbers)</td><td>until you delete it; 30 days if no number is linked</td></tr>
+<tr><td>Notification settings from the account page</td><td>until you reset them, or 30 days after Zapchat is unlinked</td></tr>
 <tr><td>Sign-in codes</td><td>10 minutes</td></tr>
 <tr><td>Nightly backups of sessions and settings (no message content)</td><td>14 days</td></tr>
 </table>
 <p>A restart does not extend any of these. Unlinking Zapchat — from WhatsApp's Linked
 Devices screen on your phone, or by asking us — ends TAG's access at once; the session
 data, your contacts and groups, and any messages still queued for you are deleted within
-a day, and leave the backups within 14 days.</p>
+a day, and leave the backups within 14 days. Notification settings stay 30 days longer, in
+case you link the same number again.</p>
 
 <h2>Your rights</h2>
 <p>You can ask for a copy of your data, its correction or deletion, to restrict or
