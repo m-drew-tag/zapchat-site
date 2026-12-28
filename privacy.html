@@ -97,9 +97,14 @@ must.</li>
 and serves this website. The encrypted connection ends at Cloudflare's network before it
 reaches the relay, so Cloudflare's systems handle that traffic, message content
 included, in transit.</li>
-<li><strong>Apple</strong> — delivers notifications (see above), and draws the map for a
+<li><strong>Apple</strong> — delivers notifications (see above), and on iPhone, draws the map for a
 location you send or receive: the app asks Apple's map service for a map image at that
 location's coordinates. Apple receives the coordinates, not the message or who sent it.</li>
+<li><strong>OpenFreeMap and Photon (komoot)</strong> — Android only. When you open Send location
+or see a location in a chat, the map comes from OpenFreeMap. Nearby places, addresses and place
+search come from Photon, which receives the point on the map and what you type in the search box.
+Both see your device's IP address, as any website does. Neither receives your account, your
+messages or who you send the location to.</li>
 <li><strong>Google</strong> — on Android, delivers the signal that a message or call has
 arrived (see above).</li>
 <li><strong>Microsoft</strong> — hosts the support@tag.org mailbox.</li>
