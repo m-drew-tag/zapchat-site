@@ -63,8 +63,9 @@ current testing period it is not filtered: it can contain chat names, contact na
 phone numbers and WhatsApp ids, and parts of messages. It is kept for
 <strong>21 days</strong> and read only to diagnose problems.</li>
 <li><strong>Problem reports</strong> — when you use Settings → Report a Problem, the
-report carries what you write, your app and iOS version, your device model and a recent
+report carries what you write, your app version and iOS or Android version, your device model and a recent
 diagnostic log from the app. That log may include chat names and parts of messages.
+On Android the app also sends one by itself when your linked session ends, so we can see why.
 Kept for <strong>30 days</strong>.</li>
 <li><strong>Emails</strong> you send to support@tag.org.</li>
 </ul>
@@ -76,8 +77,12 @@ through like any other content, under the limits above.</p>
 <p>When a message arrives, the notification carries <strong>the sender's name, the chat
 or group name, and the message text</strong> so that you can read it without opening
 the app. A notification for an incoming call carries <strong>the caller's phone
-number</strong>. All of that passes through Apple's push service on the way to your
+number</strong>. On iPhone, all of that passes through Apple's push service on the way to your
 device.</p>
+<p>On Android, Google's push service only tells the app that something arrived: it carries
+an account identifier, a message identifier, the time and the unread count, not the text
+or who sent it. The app then collects the message from the relay and shows the
+notification itself. For an incoming call it carries the caller's phone number.</p>
 <p>A muted or archived chat is the exception: its notification carries no text at all,
 because it is not meant to interrupt you.</p>
 
@@ -87,7 +92,7 @@ because it is not meant to interrupt you.</p>
 WhatsApp's own terms and privacy policy. WhatsApp decides for itself what it does with
 your account; TAG does not share anything with it beyond what a linked device
 must.</li>
-<li><strong>Dedicated.com</strong> — hosts the relay server, in New York.</li>
+<li><strong>DigitalOcean</strong> — hosts the relay server, in New York.</li>
 <li><strong>Cloudflare</strong> — carries the connection between the app and the relay,
 and serves this website. The encrypted connection ends at Cloudflare's network before it
 reaches the relay, so Cloudflare's systems handle that traffic, message content
@@ -95,6 +100,8 @@ included, in transit.</li>
 <li><strong>Apple</strong> — delivers notifications (see above), and draws the map for a
 location you send or receive: the app asks Apple's map service for a map image at that
 location's coordinates. Apple receives the coordinates, not the message or who sent it.</li>
+<li><strong>Google</strong> — on Android, delivers the signal that a message or call has
+arrived (see above).</li>
 <li><strong>Microsoft</strong> — hosts the support@tag.org mailbox.</li>
 </ul>
 <p>TAG discloses data to authorities only where the law compels it.</p>
@@ -111,7 +118,8 @@ you.</li>
 problem reports and backups: TAG's legitimate interest in delivering what was sent to
 you, keeping the service working and secure, and fixing what breaks — limited to the
 retention below.</li>
-<li><strong>Problem reports</strong>: you choose to send one.</li>
+<li><strong>Problem reports</strong>: you choose to send one, except the automatic one on Android
+when your session ends, which rests on that same interest.</li>
 </ul>
 <p>Zapchat makes no automated decisions about you and builds no profile of you.</p>
 
