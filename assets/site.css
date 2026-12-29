@@ -1,219 +1,71 @@
-/* Zapchat. The palette is the app's own — a product site that does not look
-   like the product it sells is a second registry of the brand.
-
-   It used to be #25D366 on a #111B21 ground, taken from the app icon. Both of
-   those values are WhatsApp's: the first is their brand green exactly, the
-   second their dark theme. Apple rejected the app under guideline 4.1(b) for
-   it, the icon was rebuilt in TAG's own colours, and the site follows the same
-   move. It is now TAG's blue from tag.org (#04A5E0) over neutral greys taken
-   from the icon's mark (#2E3134).
-
-   Every value below is measured against its own ground rather than picked by
-   eye; the ratios are in the comments. */
-
-:root {
-  color-scheme: light dark;
-
-  --brand: #04a5e0;         /* TAG's blue, from tag.org */
-  --link: #037fac;          /* the blue, darkened until it passes on white — 4.5:1 */
-  --ground: #ffffff;
-  --surface: #f3f7fa;       /* neutral, biased a few degrees toward the blue */
-  --line: #e1e8ed;
-  --ink: #0e1416;           /* 18.6:1 on white */
-  --muted: #5d6a70;         /* 5.6:1 on white */
-  --shadow: 0 1px 2px rgba(14,20,22,.05), 0 8px 24px rgba(14,20,22,.06);
-  --hero: #e6f6fc;          /* the brand blue, washed out, behind the title */
-}
-
-/* Only the tokens change. Every rule below reads them, so a colour is never
-   defined solely inside a media query — that is how a page ends up rendering
-   one theme's text on the other theme's ground. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --link: #04a7e2;      /* 6.4:1 on the ground below */
-    --ground: #16191c;
-    --surface: #202427;
-    --line: #2e3134;      /* the icon's mark colour, used as the rule */
-    --ink: #e8eaec;       /* 14.6:1 */
-    --muted: #9aa4ab;     /* 7.0:1 */
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
-    --hero: #12242c;
-  }
-}
-:root[data-theme="dark"] {
-  --link: #04a7e2;
-  --ground: #16191c;
-  --surface: #202427;
-  --line: #2e3134;
-  --ink: #e8eaec;
-  --muted: #9aa4ab;
-  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
-  --hero: #12242c;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 0;
-  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: var(--ink);
-  background: var(--ground);
-  -webkit-font-smoothing: antialiased;
-}
-
-/* One column for prose. The screenshot rail below breaks out of it on purpose. */
-.wrap { max-width: 44rem; margin: 0 auto; }
-
-h1 { font-size: clamp(2.1rem, 7vw, 2.9rem); line-height: 1.1; letter-spacing: -.03em;
-     margin: 0 0 .4rem; text-wrap: balance; }
-h2 { font-size: 1.2rem; letter-spacing: -.01em; margin: 3rem 0 .6rem; text-wrap: balance; }
-h3 { font-size: 1rem; margin: 1.75rem 0 .35rem; }
-p  { margin: 0 0 1rem; }
-.sub { color: var(--muted); font-size: 1.12rem; margin: 0 0 1.75rem; text-wrap: balance; }
-.lede { font-size: 1.06rem; }
-a { color: var(--link); text-underline-offset: .18em; }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
-strong { font-weight: 600; }
-
-/* Header */
-.mark { width: 76px; height: 76px; border-radius: 22%; display: block; margin: 0 0 1.1rem; }
-
-/* Screenshots. Full-bleed and scrollable so a phone never has to shrink four
-   portrait screens into a row it cannot read. */
-.shots {
-  display: flex; gap: 1rem; overflow-x: auto;
-  /* Full-bleed so a narrow screen can scroll the row edge to edge, but
-     centred whenever the four fit — "safe" so centring never pushes the first
-     one out of reach on the left, which is what plain centre does. */
-  margin: 2rem calc(50% - 50vw) 0;
-  padding: .5rem 1.25rem 1.25rem;
-  justify-content: safe center;
-  scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-}
-.shots figure { margin: 0; flex: 0 0 auto; width: 216px; scroll-snap-align: center; }
-.shots img {
-  width: 100%; height: auto; display: block; border-radius: 22px;
-  border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface);
-}
-.shots figcaption { color: var(--muted); font-size: .85rem; margin-top: .6rem; text-align: center; }
-
-/* The one thing on this page somebody has to remember two weeks from now. It
-   is not a warning and it is not decoration — it is a step whose consequence
-   arrives late, so it gets the accent and its own edge. */
-.callout {
-  margin: 1.25rem 0 0;
-  padding: .9rem 1.1rem;
-  border-left: 3px solid var(--brand);
-  background: var(--surface);
-  border-radius: 0 10px 10px 0;
-  font-size: .97rem;
-}
-.callout b { font-weight: 600; }
-
-/* An aside under a block, not a section subtitle. */
-.note { color: var(--muted); font-size: .95rem; margin: .25rem 0 0; }
-
-/* Steps. Numbered because this IS a sequence — do them out of order and the
-   code has expired before you reach WhatsApp. */
-ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
-ol.steps li {
-  counter-increment: step; position: relative; padding: 0 0 1.1rem 2.6rem;
-}
-ol.steps li::before {
-  content: counter(step); position: absolute; left: 0; top: .05rem;
-  width: 1.7rem; height: 1.7rem; border-radius: 50%;
-  background: var(--brand); color: #00131c;   /* 6.7:1 on the blue */
-  font-size: .85rem; font-weight: 700; display: grid; place-items: center;
-}
-ol.steps b { font-weight: 600; }
-
-/* Two short lists side by side where there is room. */
-.pair { display: grid; gap: 1.25rem 2.5rem; grid-template-columns: 1fr; }
-@media (min-width: 34rem) { .pair { grid-template-columns: 1fr 1fr; } }
-.pair h3 { margin-top: 0; }
-.pair p { color: var(--muted); margin: 0; }
-
-/* FAQ */
-details {
-  border-top: 1px solid var(--line); padding: .9rem 0;
-}
-details:last-of-type { border-bottom: 1px solid var(--line); }
-summary {
-  cursor: pointer; font-weight: 600; list-style: none; display: flex;
-  justify-content: space-between; align-items: center; gap: 1rem;
-}
-summary::-webkit-details-marker { display: none; }
-summary::after {
-  content: "+"; color: var(--muted); font-weight: 400; font-size: 1.3rem; line-height: 1;
-}
-details[open] summary::after { content: "\2212"; }
-details p { margin: .7rem 0 .2rem; color: var(--muted); }
-details p:last-child { margin-bottom: 0; }
-
-/* Footer */
-nav { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
-      font-size: .93rem; }
-.fine { font-size: .82rem; color: var(--muted); margin-top: 1.5rem; }
-.fine a { color: inherit; }
-
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-}
-
-/* The App Store button.
-   ---------------------
-   Zapchat went on sale 2026-09-24, and until then this page described an app
-   with no way to get it: the first thing under the fold was "Getting started",
-   which assumed you already had it. */
-.get {
-  display: inline-flex; align-items: center; gap: .55rem;
-  margin: 1.4rem 0 .35rem;
-  padding: .72rem 1.35rem;
-  background: var(--brand); color: #fff;
-  font-weight: 600; font-size: 1.02rem;
-  border-radius: 999px; text-decoration: none;
-  box-shadow: var(--shadow);
-}
-.get:hover { filter: brightness(1.06); }
-/* Focus is drawn by the shared a:focus-visible rule; this only keeps the
-   pill's shape so the ring does not cut its corners. */
-.get:focus-visible { border-radius: 999px; }
-.get svg { width: 1.15em; height: 1.15em; fill: currentColor; }
-
-
-/* Layout bands. Each section sits on its own ground so the page reads as
-   parts rather than one long column, and the gutter lives here now that the
-   body no longer carries it. */
-.hero { background: linear-gradient(180deg, var(--hero), var(--ground)); padding: 4rem 1.25rem 1rem; }
-.band { padding: 1rem 1.25rem; }
-.band.alt { background: var(--surface); padding: 2.25rem 1.25rem 2.5rem; margin-top: 2rem; }
-.band.foot { padding-bottom: 4rem; }
-.band .wrap > h2:first-child { margin-top: 2rem; }
-.band.alt .wrap > h2:first-child { margin-top: 0; }
-
-/* The hero. The mark and the name are the first thing read, so they are larger
-   than the page's own type scale, and the tagline is a line, not a caption. */
-.hero .mark { width: 96px; height: 96px; margin-bottom: 1.3rem; box-shadow: var(--shadow); }
-.hero h1 { font-size: clamp(2.6rem, 9vw, 3.6rem); margin-bottom: .55rem; }
-.hero .sub { font-size: clamp(1.2rem, 4vw, 1.5rem); color: var(--ink); margin-bottom: 1.5rem; }
-.hero .lede { color: var(--muted); }
-
-.band.alt details { border-color: var(--line); }
-
-/* Interaction details */
-html { -webkit-tap-highlight-color: transparent; }
-a { transition: color .15s; }
-a:hover { text-decoration-thickness: 2px; }
-.get { transition: filter .15s, transform .1s; }
-.get:active { transform: translateY(1px); filter: brightness(.96); }
-.get:focus-visible { outline-offset: 4px; }
-summary { padding: .1rem 0; border-radius: 4px; }
-summary:hover::after { color: var(--ink); }
-.shots figure { transition: transform .2s; }
-@media (hover: hover) { .shots figure:hover { transform: translateY(-3px); } }
-
-/* Pages with no bands (support, privacy, source) put their column straight in
-   the body, which no longer carries a gutter of its own. */
-body > .wrap { padding: 3.5rem 1.25rem 4rem; }
+/* Zapchat 2.0. Colours: TAG blue darkened until white text passes 5.5:1. */
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light;--blue:#0b6ea6;--navy:#0b2233;--sky:#d3ecf9;--grey:#f1f5f8;--ink:#0b2233;--mut:#45596a;--line:#cbd8e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:18px/1.55 Bricolage,system-ui,sans-serif;color:var(--ink);background:#fff;min-height:100vh;display:flex;flex-direction:column}footer{margin-top:auto}
+.w{width:min(100% - 40px,1200px);margin-inline:auto}
+a{color:inherit;text-underline-offset:.18em}strong{font-weight:600}
+a:focus-visible,summary:focus-visible{outline:3px solid #4db9ee;outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ink);padding:10px 16px;border-radius:8px;z-index:9}.skip:focus{left:12px}
+.top,.bar{background:var(--blue);color:#fff}.top{overflow:hidden}
+nav{display:flex;align-items:center;gap:30px;padding:16px 0;font-size:16px}nav a{text-decoration:none;display:flex;align-items:center;min-height:44px}nav a:hover,footer a:hover{text-decoration:underline}
+nav .l{margin-right:auto;font-size:22px;font-weight:600;gap:10px}nav img{border-radius:9px;border:1px solid #ffffff80}
+.h{text-align:center;padding:50px 0 0}
+h1{font-size:104px;line-height:.98;letter-spacing:-.035em;font-weight:600;margin:0 auto 22px;max-width:10em;text-wrap:balance}
+.h p{font-size:22px;margin:0 auto 30px;max-width:30em;text-wrap:balance}.h small{display:block;font-size:15px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:28px;background:#fff;color:var(--navy);font-weight:600;text-decoration:none;transition:background .15s}.btn:hover{background:var(--sky)}
+.fan{display:flex;justify-content:center;gap:32px;height:540px;margin-top:60px;align-items:flex-start}.fan .dev{margin-top:70px}.fan .dev.m{width:350px;margin-top:0}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:96px 0}
+.t{border-radius:32px;padding:40px;overflow:hidden}
+h2{font-size:42px;line-height:1.08;letter-spacing:-.025em;font-weight:600;margin:0 0 14px;text-wrap:balance}
+.t p{margin:0 0 14px;max-width:28em}
+.out{grid-column:span 7;background:var(--navy);color:#fff}.out ul{list-style:none;margin:26px 0;padding:0;font-size:76px;line-height:1.1;letter-spacing:-.03em;font-weight:600;color:#8fb3c9}.out li{text-decoration:line-through;text-decoration-thickness:5px;text-decoration-color:#4db9ee}
+.in{grid-column:span 5;background:var(--sky)}dl{margin:0}dt{font-weight:600}dd{margin:0 0 12px}dd:last-child{margin:0}
+.soon{grid-column:1/-1;background:var(--blue);color:#fff}.soon p{margin:0;max-width:none}
+.two{grid-column:span 5;background:var(--sky);height:0;min-height:100%}.two .dev{margin:32px auto 0;max-width:100%}
+.code{grid-column:span 7;background:var(--grey);scroll-margin-top:20px}
+.k{display:flex;gap:9px;margin:28px 0;align-items:center;font-size:40px;font-weight:600;color:var(--blue)}.k b{background:#fff;border-radius:14px;width:62px;height:78px;display:grid;place-items:center;font-weight:600}
+ol{margin:0;padding-left:1.2em}.code li{margin-bottom:8px;max-width:32em}.code .warn{margin:20px 0 0;max-width:33em}
+.bot{display:grid;grid-template-columns:5fr 7fr;gap:72px;padding:0 0 96px}.bot>div>p{color:var(--mut)}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:24px;font-weight:400}details[open] summary:after{content:"\2212"}
+details p{margin:0 0 16px;max-width:36em;color:var(--mut)}
+footer{background:var(--navy);color:#d5e3ec;padding:32px 0 40px;font-size:15px}footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:24px;text-decoration:none}footer p{margin:8px 0 0}
+/* Text pages: support, privacy, licenses */
+.wrap{width:min(100% - 40px,44rem);margin:0 auto;padding:56px 0 80px}
+.wrap h1{font-size:56px;margin:0 0 12px;max-width:none}.wrap h2{font-size:26px;margin:44px 0 10px;letter-spacing:-.015em}
+.wrap p{margin:0 0 16px}.wrap .sub{color:var(--mut)}.wrap a{color:var(--blue)}.wrap ul,.wrap ol{padding-left:1.2em;margin:0 0 16px}.wrap li{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;margin:0 0 16px}td{border-top:1px solid var(--line);padding:10px 16px 10px 0;vertical-align:top}td:last-child{padding-right:0}
+@media(max-width:1000px){h1{font-size:80px}.fan .dev:first-child{display:none}.t{grid-column:1/-1}.two{height:560px;min-height:0}}
+@media(max-width:820px){nav{gap:20px}nav a[href*="#link"]{display:none}.top h1{font-size:clamp(38px,12.6vw,72px)}.h{padding-top:24px}.h p{font-size:18px}
+.fan{height:min(430px,105vw);margin-top:40px;gap:0}.fan .dev.m{width:min(248px,56vw);z-index:1}.fan .an{width:min(236px,52vw);margin:64px 0 0 max(-46px,-14vw)}
+.g{padding:48px 0;gap:16px}.t{padding:28px;border-radius:26px}.out ul{font-size:46px}.out li{text-decoration-thickness:3px}h2{font-size:32px}
+.k{gap:clamp(3px,1vw,8px);font-size:clamp(19px,5.6vw,34px)}.k b{flex:1 1 0;max-width:56px;width:auto;height:auto;aspect-ratio:.76;border-radius:8px}
+.bot{grid-template-columns:minmax(0,1fr);gap:24px;padding-bottom:56px}.wrap{padding-top:36px}.wrap h1{font-size:42px}.wrap h2{font-size:24px}footer a{margin-right:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Phones, drawn in CSS around real app screens. Sizes follow the phone's own width (cqw). */
+.dev{container-type:inline-size;position:relative;flex:none;width:300px}
+.dev .fr{isolation:isolate;position:relative;display:block}
+.dev .sc img{display:block;width:100%;height:auto}
+/* iPhone 17: aluminio, bisel negro, isla y botones */
+.ip .fr{padding:3.6cqw;border-radius:17.2cqw;background:#050608;box-shadow:inset 0 0 0 .5cqw #8f989f,inset 0 0 0 1cqw #e4e8eb,inset 0 0 0 1.4cqw #7d868e,0 6cqw 12cqw -5cqw #04121d73}
+.ip .sc{position:relative;border-radius:13.8cqw;overflow:hidden;background:#fff}
+.ip i{position:absolute;background:linear-gradient(90deg,#6f7880,#cfd5da);width:.9cqw;left:-.75cqw;border-radius:.6cqw 0 0 .6cqw}
+.ip i:nth-of-type(1){top:33cqw;height:7cqw}.ip i:nth-of-type(2){top:46cqw;height:13cqw}.ip i:nth-of-type(3){top:62cqw;height:13cqw}
+.ip i:nth-of-type(4){left:auto;right:-.75cqw;top:51cqw;height:21cqw;border-radius:0 .6cqw .6cqw 0;background:linear-gradient(90deg,#cfd5da,#6f7880)}
+.st{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;color:#0b0f12;font-family:-apple-system,"Liberation Sans",Arial,sans-serif;font-weight:600;line-height:1}
+.st span{margin:0;padding:0;display:block}
+.dk .st{color:#fff}
+.ip .st{height:14cqw;padding:1.2cqw 7.2cqw 0 11.5cqw;font-size:4.1cqw}
+.ip .st:before{content:"";position:absolute;left:50%;top:3.1cqw;width:29cqw;height:8.4cqw;margin-left:-14.5cqw;border-radius:5cqw;background:#000}
+.st svg{height:3cqw;width:auto;display:block}
+/* Android: esquinas menos redondas, cámara centrada, barra de gestos */
+.an .fr{padding:2.6cqw;border-radius:11cqw;background:#08090b;box-shadow:inset 0 0 0 .55cqw #59616a,inset 0 0 0 1cqw #23272b,0 6cqw 12cqw -5cqw #04121d73}
+.an .sc{position:relative;border-radius:8.6cqw;overflow:hidden;background:#fff}
+.an i{position:absolute;right:-.7cqw;width:.8cqw;background:#4b535a;border-radius:0 .5cqw .5cqw 0}
+.an i:nth-of-type(1){top:42cqw;height:11cqw}.an i:nth-of-type(2){top:60cqw;height:22cqw}
+.an .st{position:relative;height:9cqw;padding:0 5.5cqw;font-size:3.7cqw;font-weight:500;background:var(--sb,#fff)}
+.an .st:before{content:"";position:absolute;left:50%;top:2.4cqw;width:4.4cqw;height:4.4cqw;margin-left:-2.2cqw;border-radius:50%;background:#000}
+.an .st svg{height:3.4cqw}
+.an .nv{height:5.5cqw;background:var(--nb,#fff);display:grid;place-items:center}.an .nv:after{content:"";width:29cqw;height:1cqw;border-radius:1cqw;background:#20262b}
