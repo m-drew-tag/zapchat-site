@@ -23,6 +23,7 @@ h2{font-size:42px;line-height:1.08;letter-spacing:-.025em;font-weight:600;margin
 .out{grid-column:span 7;background:var(--navy);color:#fff}.out ul{list-style:none;margin:26px 0;padding:0;font-size:76px;line-height:1.1;letter-spacing:-.03em;font-weight:600;color:#8fb3c9}.out li{text-decoration:line-through;text-decoration-thickness:5px;text-decoration-color:#4db9ee}
 .in{grid-column:span 5;background:var(--sky)}dl{margin:0}dt{font-weight:600}dd{margin:0 0 12px}dd:last-child{margin:0}
 .soon{grid-column:1/-1;background:var(--blue);color:#fff}.soon p{margin:0;max-width:none}
+.rec{grid-column:1/-1;background:var(--navy);color:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;scroll-margin-top:20px}
 .two{grid-column:span 5;background:var(--sky);height:0;min-height:100%}.two .dev{margin:32px auto 0;max-width:100%}
 .code{grid-column:span 7;background:var(--grey);scroll-margin-top:20px}
 .k{display:flex;gap:9px;margin:28px 0;align-items:center;font-size:40px;font-weight:600;color:var(--blue)}.k b{background:#fff;border-radius:14px;width:62px;height:78px;display:grid;place-items:center;font-weight:600}
@@ -37,7 +38,7 @@ footer{background:var(--navy);color:#d5e3ec;padding:32px 0 40px;font-size:15px}f
 .wrap h1{font-size:56px;margin:0 0 12px;max-width:none}.wrap h2{font-size:26px;margin:44px 0 10px;letter-spacing:-.015em}
 .wrap p{margin:0 0 16px}.wrap .sub{color:var(--mut)}.wrap a{color:var(--blue)}.wrap ul,.wrap ol{padding-left:1.2em;margin:0 0 16px}.wrap li{margin-bottom:10px}
 table{width:100%;border-collapse:collapse;margin:0 0 16px}td{border-top:1px solid var(--line);padding:10px 16px 10px 0;vertical-align:top}td:last-child{padding-right:0}
-@media(max-width:1000px){h1{font-size:80px}.fan .dev:first-child{display:none}.t{grid-column:1/-1}.two{height:560px;min-height:0}}
+@media(max-width:1000px){h1{font-size:80px}.fan .dev:first-child{display:none}.t{grid-column:1/-1}.rec{grid-template-columns:minmax(0,1fr)}.two{height:560px;min-height:0}}
 @media(max-width:820px){nav{gap:20px}nav a[href*="#link"]{display:none}.top h1{font-size:clamp(38px,12.6vw,72px)}.h{padding-top:24px}.h p{font-size:18px}
 .fan{height:min(430px,105vw);margin-top:40px;gap:0}.fan .dev.m{width:min(248px,56vw);z-index:1}.fan .an{width:min(236px,52vw);margin:64px 0 0 max(-46px,-14vw)}
 .g{padding:48px 0;gap:16px}.t{padding:28px;border-radius:26px}.out ul{font-size:46px}.out li{text-decoration-thickness:3px}h2{font-size:32px}
